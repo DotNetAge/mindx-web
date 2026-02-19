@@ -1,0 +1,208 @@
+.docs-page {
+  min-height: 100vh;
+}
+
+.docs-hero {
+  padding: 120px 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.docs-content {
+  padding: 60px 0 100px;
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 60px;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.docs-menu {
+  background: transparent !important;
+  border: none !important;
+}
+
+.docs-menu .ant-menu-item {
+  margin: 4px 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  color: var(--text-secondary) !important;
+  font-size: 14px !important;
+}
+
+.docs-menu .ant-menu-item:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  color: var(--text-primary) !important;
+}
+
+.docs-menu .ant-menu-item-selected {
+  background: rgba(0, 212, 255, 0.15) !important;
+  color: var(--primary-color) !important;
+}
+
+.docs-menu .ant-menu-item .anticon {
+  font-size: 16px !important;
+  margin-right: 12px !important;
+}
+
+.docs-main {
+  max-width: 900px;
+}
+
+.doc-section {
+  margin-bottom: 80px;
+  scroll-margin-top: 100px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 255, 136, 0.2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 20px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.doc-item {
+  margin-bottom: 32px;
+}
+
+.doc-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.doc-item p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.code-block {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.code-block code {
+  color: inherit;
+  background: transparent;
+}
+
+.docs-cta {
+  padding: 60px 0;
+  background: var(--bg-secondary);
+}
+
+.docs-cta .cta-card {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(0, 255, 136, 0.05) 100%) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 20px !important;
+}
+
+.docs-cta .cta-content {
+  text-align: center;
+  padding: 40px;
+}
+
+.docs-cta h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 20px 0 12px;
+  color: var(--text-primary);
+}
+
+.docs-cta p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cta-buttons a {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cta-buttons a:first-child {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.cta-buttons a:first-child:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.cta-buttons a:last-child {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #00ff88 100%);
+  color: #000;
+}
+
+.cta-buttons a:last-child:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .docs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header h2 {
+    font-size: 24px;
+  }
+
+  .code-block {
+    padding: 16px;
+    font-size: 12px;
+  }
+}

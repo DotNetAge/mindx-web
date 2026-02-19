@@ -1,0 +1,155 @@
+.origin-page {
+  min-height: 100vh;
+}
+
+.origin-hero {
+  padding: 120px 0 80px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.page-title {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  font-size: 20px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.story-section {
+  padding: 80px 0;
+}
+
+.story-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.story-block {
+  position: relative;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.story-block:last-child {
+  border-bottom: none;
+}
+
+.story-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 136, 0.1) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: var(--primary-color);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px 5px rgba(0, 212, 255, 0.1);
+  }
+}
+
+.story-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.story-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.story-content p:last-child {
+  margin-bottom: 0;
+}
+
+.origin-quote {
+  padding: 80px 0;
+  background: var(--bg-secondary);
+}
+
+.quote-card {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 60px 40px;
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.03) 0%, rgba(0, 212, 255, 0.03) 100%);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: 24px;
+  position: relative;
+}
+
+.quote-icon {
+  color: var(--primary-color);
+  opacity: 0.5;
+  margin-bottom: 24px;
+}
+
+.quote-card blockquote {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.quote-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.author-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 36px;
+  }
+
+  .page-subtitle {
+    font-size: 16px;
+  }
+
+  .story-title {
+    font-size: 22px;
+  }
+
+  .story-content p {
+    font-size: 15px;
+  }
+
+  .quote-card {
+    padding: 40px 24px;
+  }
+
+  .quote-card blockquote {
+    font-size: 18px;
+  }
+}
