@@ -17,7 +17,7 @@ const immersiveFeatures = [
     title: '仿生大脑',
     subtitle: '复刻人类大脑思考方式',
     highlight: '与其他产品超出一个维度的差异化优势',
-    icon: <Icon icon="solar:brain-bold" width={80} />,
+    icon: <Icon icon="fluent:brain-circuit-20-filled" width={80} />,
     gradient: 'linear-gradient(135deg, #00d4ff 0%, #00ff88 100%)',
     color: '#00d4ff',
     points: [
@@ -93,8 +93,8 @@ const immersiveFeatures = [
     channels: [
       { name: '飞书', icon: <Icon icon="simple-icons:feishu" width={32} /> },
       { name: '微信', icon: <Icon icon="ic:baseline-wechat" width={32} /> },
-      { name: '钉钉', icon: <Icon icon="ic:baseline-dingtalk" width={32} /> },
-      { name: 'QQ', icon: <Icon icon="ic:baseline-qq" width={32} /> },
+      { name: '钉钉', icon: <Icon icon="ant-design:dingtalk-circle-filled" width={32} /> },
+      { name: 'QQ', icon: <Icon icon="la:qq" width={32} /> },
       { name: 'WhatsApp', icon: <Icon icon="simple-icons:whatsapp" width={32} /> },
       { name: 'Telegram', icon: <Icon icon="mdi:telegram" width={32} /> },
       { name: 'Facebook', icon: <Icon icon="simple-icons:facebook" width={32} /> },

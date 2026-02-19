@@ -91,7 +91,7 @@ export default function Layout() {
               type="text"
               icon={<Icon icon="mdi:github" width={20} />}
               className="github-btn"
-              href="https://github.com"
+              href="https://github.com/DotNetAge/mindx"
               target="_blank"
             />
             <Button
@@ -185,12 +185,13 @@ export default function Layout() {
             <div className="footer-links">
               <h4>社区</h4>
               <Link to="/join-us">加入我们</Link>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://github.com/DotNetAge/mindx" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://gitee.com/ray_liang/mindx" target="_blank" rel="noopener noreferrer">Gitee</a>
             </div>
           </div>
           
           <div className="footer-bottom">
-            <p>&copy; 2024 Raya Info Co.,Ltd. All rights reserved.</p>
+            <p>&copy; 2024 - 2026 Raya Info Co.,Ltd. All rights reserved.</p>
             <p className="footer-tagline">构建自主可控，完全开源的智能助手</p>
           </div>
         </div>

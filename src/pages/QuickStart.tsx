@@ -8,8 +8,8 @@ const systemRequirements = [
   {
     icon: <Icon icon="solar:monitor-bold" width={24} />,
     title: '操作系统',
-    desc: 'macOS / Linux',
-    note: 'Windows 支持即将推出',
+    desc: 'macOS / Linux / Windows',
+    note: '全平台支持',
   },
   {
     icon: <Icon icon="solar:server-bold" width={24} />,
@@ -31,29 +31,76 @@ const systemRequirements = [
   },
 ];
 
+const downloadOptions = [
+  {
+    platform: 'macOS',
+    icon: <Icon icon="solar:laptop-bold" width={20} />,
+    files: [
+      {
+        name: 'Universal (Intel + Apple Silicon)',
+        file: 'mindx-v1.0.0-darwin-universal.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-v1.0.0-darwin-universal.zip',
+      },
+    ],
+  },
+  {
+    platform: 'Linux',
+    icon: <Icon icon="solar:server-bold" width={20} />,
+    files: [
+      {
+        name: 'x86_64',
+        file: 'mindx-1.0.0-linux-amd64.tar.gz',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-linux-amd64.tar.gz',
+      },
+      {
+        name: 'ARM64',
+        file: 'mindx-1.0.0-linux-arm64.tar.gz',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-linux-arm64.tar.gz',
+      },
+    ],
+  },
+  {
+    platform: 'Windows',
+    icon: <Icon icon="solar:monitor-bold" width={20} />,
+    files: [
+      {
+        name: 'x86_64',
+        file: 'mindx-1.0.0-windows-amd64.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-windows-amd64.zip',
+      },
+      {
+        name: 'ARM64',
+        file: 'mindx-1.0.0-windows-arm64.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-windows-arm64.zip',
+      },
+    ],
+  },
+];
+
 const installSteps = [
   {
     title: '下载发布包',
     icon: <Icon icon="solar:download-bold" width={16} />,
-    commands: `# 访问 GitHub Releases 页面下载适合您系统的压缩包
-# - macOS (Intel): mindx-v{x.x.x}-darwin-amd64.zip
-# - macOS (Apple Silicon): mindx-v{x.x.x}-darwin-arm64.zip
-# - Linux (x86_64): mindx-v{x.x.x}-linux-amd64.tar.gz
-# - Linux (ARM64): mindx-v{x.x.x}-linux-arm64.tar.gz`,
+    isDownload: true,
   },
   {
     title: '解压安装包',
     icon: <Icon icon="solar:folder-open-bold" width={16} />,
     commands: `# macOS
-unzip mindx-v{x.x.x}-darwin-arm64.zip
+unzip mindx-v1.0.0-darwin-universal.zip
 
 # Linux
-tar -xzf mindx-v{x.x.x}-linux-amd64.tar.gz`,
+tar -xzf mindx-1.0.0-linux-amd64.tar.gz
+
+# Windows
+# 解压 mindx-1.0.0-windows-amd64.zip`,
   },
   {
     title: '执行安装脚本',
     icon: <Icon icon="solar:rocket-bold" width={16} />,
-    commands: `cd mindx-v{x.x.x}
+    commands: `cd mindx-v1.0.0-darwin-universal  # macOS
+cd mindx-1.0.0-linux-amd64           # Linux
+cd mindx-1.0.0-windows-amd64         # Windows
 ./install.sh`,
   },
   {
@@ -229,9 +276,48 @@ export default function QuickStart() {
                               <span className="step-number">步骤 {index + 1}</span>
                               {step.title}
                             </h3>
-                            <pre className="command-block">
-                              <code>{step.commands}</code>
-                            </pre>
+                            {step.isDownload ? (
+                              <div className="download-section">
+                                <div className="download-grid">
+                                  {downloadOptions.map((option) => (
+                                    <div key={option.platform} className="download-platform">
+                                      <div className="platform-header">
+                                        {option.icon}
+                                        <span>{option.platform}</span>
+                                      </div>
+                                      <div className="download-files">
+                                        {option.files.map((file) => (
+                                          <a
+                                            key={file.file}
+                                            href={file.url}
+                                            className="download-link"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                          >
+                                            <Icon icon="solar:download-bold" width={14} />
+                                            <span className="file-name">{file.name}</span>
+                                            <span className="file-ext">.{file.file.split('.').slice(-1)[0]}</span>
+                                          </a>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                                <a
+                                  href="https://github.com/DotNetAge/mindx/releases"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="view-all-releases"
+                                >
+                                  <Icon icon="solar:link-bold" width={14} />
+                                  查看所有版本
+                                </a>
+                              </div>
+                            ) : (
+                              <pre className="command-block">
+                                <code>{step.commands}</code>
+                              </pre>
+                            )}
                           </motion.div>
                         ),
                       }))}

@@ -111,15 +111,18 @@
 }
 
 .timeline-dot {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary-color) 0%, #00ff88 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #000;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .install-step {
@@ -136,13 +139,102 @@
   margin-bottom: 16px;
 }
 
-.step-number {
-  font-size: 12px;
-  padding: 4px 10px;
+.download-section {
+  margin-top: 8px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.download-platform {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.download-platform:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.platform-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.download-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.download-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.download-link:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.download-link .file-name {
+  flex: 1;
+}
+
+.download-link .file-ext {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: var(--bg-tertiary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.view-all-releases {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-color);
+  font-size: 13px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.view-all-releases:hover {
+  opacity: 0.8;
+}
+
+.install-step .step-number {
+  font-size: 10px;
+  padding: 1px 6px;
   background: rgba(0, 212, 255, 0.1);
   border-radius: 100px;
   color: var(--primary-color);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.4;
 }
 
 .command-block {
@@ -242,10 +334,18 @@
   .requirements-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .download-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
   .requirements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-grid {
     grid-template-columns: 1fr;
   }
 
