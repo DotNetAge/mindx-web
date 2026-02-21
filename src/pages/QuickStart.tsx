@@ -38,8 +38,8 @@ const downloadOptions = [
     files: [
       {
         name: 'Universal (Intel + Apple Silicon)',
-        file: 'mindx-v1.0.0-darwin-universal.zip',
-        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-v1.0.0-darwin-universal.zip',
+        file: 'mindx-v1.0.1-darwin-universal.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.1/mindx-v1.0.1-darwin-universal.zip',
       },
     ],
   },
@@ -49,13 +49,13 @@ const downloadOptions = [
     files: [
       {
         name: 'x86_64',
-        file: 'mindx-1.0.0-linux-amd64.tar.gz',
-        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-linux-amd64.tar.gz',
+        file: 'mindx-1.0.1-linux-amd64.tar.gz',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.1/mindx-1.0.1-linux-amd64.tar.gz',
       },
       {
         name: 'ARM64',
-        file: 'mindx-1.0.0-linux-arm64.tar.gz',
-        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-linux-arm64.tar.gz',
+        file: 'mindx-1.0.1-linux-arm64.tar.gz',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.1/mindx-1.0.1-linux-arm64.tar.gz',
       },
     ],
   },
@@ -65,13 +65,13 @@ const downloadOptions = [
     files: [
       {
         name: 'x86_64',
-        file: 'mindx-1.0.0-windows-amd64.zip',
-        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-windows-amd64.zip',
+        file: 'mindx-1.0.1-windows-amd64.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.1/mindx-1.0.1-windows-amd64.zip',
       },
       {
         name: 'ARM64',
-        file: 'mindx-1.0.0-windows-arm64.zip',
-        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.0/mindx-1.0.0-windows-arm64.zip',
+        file: 'mindx-1.0.1-windows-arm64.zip',
+        url: 'https://github.com/DotNetAge/mindx/releases/download/v1.0.1/mindx-1.0.1-windows-arm64.zip',
       },
     ],
   },
@@ -87,20 +87,20 @@ const installSteps = [
     title: '解压安装包',
     icon: <Icon icon="solar:folder-open-bold" width={16} />,
     commands: `# macOS
-unzip mindx-v1.0.0-darwin-universal.zip
+unzip mindx-v1.0.1-darwin-universal.zip
 
 # Linux
-tar -xzf mindx-1.0.0-linux-amd64.tar.gz
+tar -xzf mindx-1.0.1-linux-amd64.tar.gz
 
 # Windows
-# 解压 mindx-1.0.0-windows-amd64.zip`,
+# 解压 mindx-1.0.1-windows-amd64.zip`,
   },
   {
     title: '执行安装脚本',
     icon: <Icon icon="solar:rocket-bold" width={16} />,
-    commands: `cd mindx-v1.0.0-darwin-universal  # macOS
-cd mindx-1.0.0-linux-amd64           # Linux
-cd mindx-1.0.0-windows-amd64         # Windows
+    commands: `cd mindx-v1.0.1-darwin-universal  # macOS
+cd mindx-1.0.1-linux-amd64           # Linux
+cd mindx-1.0.1-windows-amd64         # Windows
 ./install.sh`,
   },
   {
